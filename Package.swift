@@ -39,6 +39,7 @@ let package = Package(
       name: "BinaryParsing",
       dependencies: ["BinaryParsingMacros"],
       swiftSettings: [
+        .enableExperimentalFeature("Extern"),
         .enableExperimentalFeature("Lifetimes"),
         .strictMemorySafety(),
         .treatWarning("StrictMemorySafety", as: .error),
@@ -154,6 +155,7 @@ if isSet("ENABLE_EMBEDDED") {
       dependencies: ["BinaryParsingMacros"],
       swiftSettings: [
         .enableExperimentalFeature("Embedded"),
+        .enableExperimentalFeature("Extern"),
         .enableExperimentalFeature("Lifetimes"),
         .strictMemorySafety(),
       ]
