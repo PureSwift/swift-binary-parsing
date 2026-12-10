@@ -29,5 +29,12 @@ struct EmbeddedTest {
     print(a)  // 1
     print(b)  // 515
     print(c)  // 1029
+
+    // The library's arc4random_buf fills the buffer on Linux: with one that
+    // doesn't, a draw with a bound that isn't a power of two never returns.
+    let first = UInt64.random(in: 1 ... .max)
+    let second = UInt64.random(in: 1 ... .max)
+    precondition(first != second)
+    print("Random numbers differ")
   }
 }
